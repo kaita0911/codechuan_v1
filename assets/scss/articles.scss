@@ -1,0 +1,40 @@
+@use 'common/variables';
+@use 'common/mixin';
+
+.f-articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.related-articles {
+    margin-top: 2rem;
+
+    .ttl02 {
+        margin-bottom: 1rem;
+    }
+
+    &__lst {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+
+        .related-item {
+            gap: 2rem;
+            display: flex;
+
+            &__img {
+                width: 30%;
+                flex-shrink: 0;
+                height: 10rem;
+                object-fit: cover;
+            }
+
+            &__ttl {
+                flex: 1;
+                font-size: 1.6rem;
+            }
+        }
+    }
+}

@@ -1,0 +1,274 @@
+@use 'common/variables' as *;
+@use 'common/mixin';
+@use 'cart';
+
+.c-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    #filterForm {
+        select {
+            width: 25rem;
+            border: 1px solid #ccc;
+            padding: 0.7rem;
+            border-radius: 0.5rem;
+        }
+    }
+}
+
+.p-products {
+    margin-top: 2rem;
+}
+
+.product-item {
+    padding: 0.5rem;
+    position: relative;
+    border: 1px solid #eee;
+
+    @include mixin.mq('md', min) {
+        padding: 1rem;
+    }
+
+
+    &__img {
+        display: block;
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+    }
+
+    &__ttl {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        margin: 0.5rem 0;
+        display: block;
+
+        @include mixin.mq('md', min) {
+            font-size: 1.7rem;
+            line-height: 1.5;
+        }
+    }
+}
+
+.product-detail {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+
+
+    @include mixin.mq('md') {
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    &__left {
+
+        overflow: hidden;
+
+        @include mixin.mq('md', min) {
+
+            flex: 0 0 55%;
+            order: 1;
+        }
+
+        @include mixin.mq('md') {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .product-gallery {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            overflow: hidden;
+
+            @include mixin.mq('md', min) {
+                max-height: 88.7rem;
+                flex-direction: row-reverse;
+            }
+
+            @include mixin.mq('md') {
+                width: 100%;
+                order: 1;
+                flex-direction: column;
+            }
+
+            .gallery-thumbs {
+
+
+                @include mixin.mq('md', min) {
+                    width: 12rem;
+                    overflow: visible !important;
+
+                    .slick-list {
+                        overflow: visible !important;
+                        //height: calc(100% + 3rem);
+                        /* ép vùng hiển thị cao hơn 1 chút */
+                    }
+
+                    .slick-track {
+                        margin-bottom: -2rem;
+                        /* ✅ điều chỉnh để lộ phần hình kế tiếp */
+                    }
+                }
+
+                .image-item {
+                    margin-bottom: 0.75rem;
+
+                    @include mixin.mq('md') {
+                        margin-right: 1.5rem;
+                        width: 8rem;
+                        margin-bottom: 0;
+                        height: 8rem;
+                    }
+
+                    &.slick-current img {
+                        opacity: 1;
+                        border-color: #007bff;
+                        /* viền khi chọn */
+
+
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        border-radius: 1rem;
+                        cursor: pointer;
+                        opacity: 0.6;
+                        border: 2px solid transparent;
+                        transition: all 0.2s ease;
+                    }
+
+                }
+            }
+        }
+
+        .gallery-right {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+
+            @include mixin.mq('md') {
+                width: 100%;
+            }
+
+
+            .gallery-arrows {
+                position: absolute;
+                bottom: 2rem;
+                right: 2rem;
+                display: flex;
+                gap: 1rem;
+
+                .slick-arrow {
+                    width: 3.8rem;
+                    height: 3.8rem;
+                    border-radius: 50%;
+                    background: #fff;
+                    border: #d1d5db;
+                    font-size: 1.3rem;
+                    cursor: pointer;
+                    top: auto;
+                    transform: none;
+                    position: relative;
+
+                    &:hover {
+                        background: #eee;
+                    }
+                }
+
+
+            }
+
+
+        }
+
+        .gallery-main img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+    }
+
+    &__meta {
+        order: 2;
+
+        @include mixin.mq('md', min) {
+            flex: 0 0 41.9%;
+            position: sticky;
+            top: 3%;
+            height: 24vw;
+        }
+
+        @include mixin.mq('md') {
+            flex: 0 0 100%;
+        }
+    }
+
+    .box-order {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .box-attribute {
+        margin: 3rem 0;
+
+        &__ttl {
+            font-weight: 500;
+            font-size: 1.6rem;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        &__lst {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+
+            &__item {
+                display: flex;
+                cursor: pointer;
+
+                input[type="radio"] {
+                    position: absolute;
+                    opacity: 0;
+                    pointer-events: none;
+
+                    &:checked+span {
+                        border-color: #007bff;
+                        background-color: #007bff22;
+                    }
+                }
+
+                .cuz-att {
+                    border: 1px solid #ddd;
+                    border-radius: 50%;
+                    width: 4.5rem;
+                    height: 4.5rem;
+                    display: flex;
+
+                    .bg-color {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        border: 2px solid #fff;
+                    }
+                }
+
+            }
+
+        }
+
+    }
+}

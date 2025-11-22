@@ -1,0 +1,25 @@
+Options +FollowSymLinks
+RewriteEngine On
+RewriteBase /
+
+# Bỏ qua file/thư mục thật
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Trang chủ
+RewriteRule ^index\.html$ index.php [L,QSA]
+RewriteRule ^$ index.php [L,QSA]
+
+# Các URL có prefix ngôn ngữ: en, jp...
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)/page/([0-9]+)/?$ index.php?lang=$1&cat1=$2&page=$3 [L,QSA]
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)/sort/([a-zA-Z0-9\-_]+)/?$ index.php?lang=$1&cat1=$2&sort=$3 [L,QSA]
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)/?$ index.php?lang=$1&cat1=$2 [L,QSA]
+RewriteRule ^([a-z]{2})/tag/([a-zA-Z0-9\-]+)/?$ index.php?lang=$1&cat1=tag/$2 [L,QSA]
+RewriteRule ^([a-z]{2})/([a-zA-Z0-9\-]+)\.html$ index.php?lang=$1&unique_key=$2 [L,QSA]
+
+# URL tiếng Việt (không có prefix)
+RewriteRule ^([a-zA-Z0-9\-]+)/page/([0-9]+)/?$ index.php?cat1=$1&page=$2 [L,QSA]
+RewriteRule ^([a-zA-Z0-9\-]+)/sort/([a-zA-Z0-9\-_]+)/?$ index.php?cat1=$1&sort=$2 [L,QSA]
+RewriteRule ^([a-zA-Z0-9\-]+)/?$ index.php?cat1=$1 [L,QSA]
+RewriteRule ^tag/([a-zA-Z0-9\-]+)/?$ index.php?cat1=tag/$1 [L,QSA]
+RewriteRule ^([a-zA-Z0-9\-]+)\.html$ index.php?unique_key=$1 [L,QSA]
